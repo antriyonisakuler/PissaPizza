@@ -9,7 +9,6 @@ class PizzaOrderApp:
         self.root.geometry("1240x780")
         self.root.minsize(900, 600)
 
-        # Pizza Seçenekleri, Fiyatları ve Standart İçerikleri
         self.pizzas = {
             "Küçük Boy (25 cm)": {
                 "price": 150.0,
@@ -67,9 +66,8 @@ class PizzaOrderApp:
             "Ketçap & Mayonez": 10.0
         }
 
-        # Sepet ve Seçim Takip Yapıları
         self.cart = []
-        default_pizza = list(self.pizzas.keys())[1] # Varsayılan Orta Boy
+        default_pizza = list(self.pizzas.keys())[1]
         self.selected_pizza = tk.StringVar(value=default_pizza)
         self.selected_crust = tk.StringVar(value="Klasik Hamur")
         self.removed_ingredients = set()
@@ -111,7 +109,6 @@ class PizzaOrderApp:
             font=("Segoe UI", 16, "bold"), bg="#b71c1c", fg="white"
         ).pack(pady=10)
 
-        # --- TÜM EKRAN İÇİN KAYDIRILABİLİR (SCROLLABLE) ALAN ---
         main_container = ttk.Frame(self.root)
         main_container.pack(fill=tk.BOTH, expand=True)
 
@@ -137,10 +134,7 @@ class PizzaOrderApp:
         scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
         self.canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
 
-        # Fare tekerleği ile tüm sayfayı kaydırma
         self.root.bind_all("<MouseWheel>", self._on_mousewheel)
-
-        # İçerik Düzeni (Grid)
         self.content_frame.columnconfigure(0, weight=3)
         self.content_frame.columnconfigure(1, weight=2)
 
@@ -149,11 +143,8 @@ class PizzaOrderApp:
 
         right_frame = ttk.Frame(self.content_frame)
         right_frame.grid(row=0, column=1, sticky="nsew", padx=(8, 0))
-
-        # --- SOL PANEL: ÜRÜN SEÇİMLERİ ---
         ttk.Label(left_frame, text="1. Ürün Seçimleri", font=("Segoe UI", 11, "bold")).pack(anchor=tk.W, pady=(0, 3))
 
-        # Pizza Seçimi ve İçerik Çıkarma
         pizza_group = ttk.LabelFrame(left_frame, text=" Pizza ", padding=7)
         pizza_group.pack(fill=tk.X, pady=3)
 
@@ -165,7 +156,6 @@ class PizzaOrderApp:
                 value=pizza_name, command=self._on_pizza_change
             ).pack(anchor=tk.W, pady=1)
 
-        # Seçili Pizzanın Malzemeleri (Çıkarma Butonları)
         ttk.Separator(pizza_group, orient="horizontal").pack(fill=tk.X, pady=5)
         ttk.Label(
             pizza_group,
@@ -176,7 +166,6 @@ class PizzaOrderApp:
         self.ingredients_container = ttk.Frame(pizza_group)
         self.ingredients_container.pack(fill=tk.X)
 
-        # Kenar / Hamur Tipi (2x2 Grid)
         crust_group = ttk.LabelFrame(left_frame, text=" Kenar / Hamur Tipi ", padding=7)
         crust_group.pack(fill=tk.X, pady=3)
         r, c = 0, 0
@@ -190,22 +179,18 @@ class PizzaOrderApp:
             if c > 1:
                 c, r = 0, r + 1
 
-        # Ek Malzemeler (+ / - Sayaçlı)
         toppings_group = ttk.LabelFrame(left_frame, text=" Ek Malzemeler ", padding=7)
         toppings_group.pack(fill=tk.X, pady=3)
         self._build_counter_grid(toppings_group, self.topping_prices, self.topping_vars, cols=2)
 
-        # İçecekler (+ / - Sayaçlı - Ayrı Kategori)
         drinks_group = ttk.LabelFrame(left_frame, text=" İçecekler ", padding=7)
         drinks_group.pack(fill=tk.X, pady=3)
         self._build_counter_grid(drinks_group, self.drink_prices, self.drink_vars, cols=2)
 
-        # Yan Ürünler (+ / - Sayaçlı - Ayrı Kategori)
         sides_group = ttk.LabelFrame(left_frame, text=" Yan Ürünler ", padding=7)
         sides_group.pack(fill=tk.X, pady=3)
         self._build_counter_grid(sides_group, self.side_prices, self.side_vars, cols=3)
 
-        # Alt Tutar ve Sepete Ekleme Butonları
         add_frame = ttk.Frame(left_frame, padding=4)
         add_frame.pack(fill=tk.X, pady=8)
 
@@ -227,7 +212,6 @@ class PizzaOrderApp:
         )
         only_extras_btn.pack(side=tk.RIGHT, padx=(0, 4))
 
-        # --- SAĞ PANEL: SEPET & MÜŞTERİ BİLGİLERİ ---
         ttk.Label(right_frame, text="2. Sipariş Özeti", font=("Segoe UI", 11, "bold")).pack(anchor=tk.W, pady=(0, 3))
 
         cart_group = ttk.LabelFrame(right_frame, text=" Sepetim ", padding=8)
